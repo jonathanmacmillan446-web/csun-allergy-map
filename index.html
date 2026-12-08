@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CSUN Food Allergy Map · allergendetector.online demo</title>
+<meta name="description" content="Find restaurants around CSUN with dishes that skip the allergens you avoid.">
+<meta name="theme-color" content="#14181f">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <img src="logo.png" alt="allergendetector.online" class="logo">
+  <span class="demo-tag">Demo</span>
+</header>
+
+<main class="app">
+  <section class="panel" id="panel">
+    <div class="intro">
+      <h1>Find food near CSUN that works for your allergies</h1>
+      <p>Pick what you need to avoid. Pins and lists update to show dishes without those allergens.</p>
+    </div>
+
+    <div class="avoid">
+      <div class="avoid-head">
+        <span class="label">I need to avoid</span>
+        <button class="link" id="clearBtn" hidden>Clear</button>
+      </div>
+      <div class="chips" id="chips"></div>
+      <button class="link more" id="moreBtn">+ 5 more allergens</button>
+    </div>
+
+    <div class="tools">
+      <input type="search" id="search" placeholder="Search restaurants or dishes" autocomplete="off">
+      <label class="toggle"><input type="checkbox" id="hideNone"> <span>Hide places with nothing for me</span></label>
+    </div>
+
+    <div class="summary" id="summary"></div>
+    <div class="legend" id="legend" hidden>
+      <span><i class="dot ok"></i>Has dishes for you</span>
+      <span><i class="dot warn"></i>Only "may contain"</span>
+      <span><i class="dot bad"></i>Nothing for you</span>
+      <span><i class="dot none"></i>No data yet</span>
+    </div>
+
+    <ol class="list" id="list"></ol>
+
+    <p class="fineprint">
+      Demo copy of <b>allergendetector.online</b> (CIT 480 senior design, CSUN). It uses a saved snapshot of our
+      database from <b>Nov 23, 2026</b> and runs without our server. Only verified allergens are recorded, and most
+      kitchens are shared, so always confirm with the restaurant before ordering.
+    </p>
+  </section>
+
+  <section class="mapwrap">
+    <div id="map" aria-label="Map of restaurants near CSUN"></div>
+    <button class="locate" id="locateBtn" title="Show my location" aria-label="Show my location">
+      <svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="3.2" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
+  </section>
+</main>
+
+<div class="sheet-backdrop" id="backdrop" hidden></div>
+<aside class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="grab"></div>
+  <button class="close" id="closeBtn" aria-label="Close">&times;</button>
+  <div id="sheetBody"></div>
+</aside>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="data.js"></script>
+<script src="campus.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
